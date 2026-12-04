@@ -24,7 +24,7 @@ RUN groupadd --gid 10001 estado \
     && chown -R estado:estado /data
 
 # Estado da partida (state.json, turns/, secret.key) fica aqui e sobrevive a reinícios.
-VOLUME /data
+#VOLUME /data
 EXPOSE 8000
 
 USER estado
