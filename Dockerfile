@@ -38,4 +38,4 @@ WORKDIR /app/server
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
 
 
-RUN pip install --no-cache-dir "fastapi==0.115.12"
+RUN pip uninstall -y fastapi && rm -rf /usr/local/lib/python3.12/site-packages/fastapi* && pip install --no-cache-dir "fastapi==0.115.12"
