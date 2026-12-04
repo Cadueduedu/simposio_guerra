@@ -5,9 +5,11 @@ WORKDIR /app
 
 # Dependências primeiro: esta camada só é refeita quando requirements.txt muda.
 COPY server/requirements.txt /app/server/requirements.txt
-RUN pip install --no-cache-dir -r /app/server/requirements.txt
-#RUN pip install --no-cache-dir --upgrade opentelemetry-api
-
+RUN pip install --no-cache-dir -r /app/server/requirements.txt \
+    && pip uninstall -y fastapi \
+    && rm -rf /usr/local/lib/python3.12/site-packages/fastapi* \
+    && pip install --no-cache-dir "fastapi==0.115.12"
+    
 COPY server/ /app/server/
 COPY web/ /app/web/
 
@@ -38,4 +40,4 @@ WORKDIR /app/server
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
 
 
-RUN pip uninstall -y fastapi && rm -rf /usr/local/lib/python3.12/site-packages/fastapi* && pip install --no-cache-dir "fastapi==0.115.12"
+#RUN pip uninstall -y fastapi && rm -rf /usr/local/lib/python3.12/site-packages/fastapi* && pip install --no-cache-dir "fastapi==0.115.12"
