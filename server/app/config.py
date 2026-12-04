@@ -75,7 +75,7 @@ def _load_or_create_secret(path: Path) -> str:
 class Settings:
     def __init__(self) -> None:
         # Senha do árbitro (painel /arbitro). Trocar antes do evento.
-        self.ADMIN_PASSWORD: str = _env("ADMIN_PASSWORD", "arbitro")
+        self.ADMIN_PASSWORD: str = _env("ADMIN_PASSWORD", "@rb1tr0")
 
         # Diretórios de dados e do front-end.
         self.DATA_DIR: Path = Path(_env("DATA_DIR", str(_default_data_dir()))).expanduser()
@@ -89,7 +89,7 @@ class Settings:
         # Regras da partida.
         self.N_FACTIONS: int = _env_int("N_FACTIONS", 4)
         self.TURN_MINUTES: float = _env_float("TURN_MINUTES", 12)
-        self.MAX_TURNS: int = _env_int("MAX_TURNS", 8)
+        self.MAX_TURNS: int = _env_int("MAX_TURNS", 9)
         seed = _env("SEED")
         self.SEED: int | None = int(seed) if seed is not None else None
 
