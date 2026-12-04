@@ -6,6 +6,7 @@ WORKDIR /app
 # Dependências primeiro: esta camada só é refeita quando requirements.txt muda.
 COPY server/requirements.txt /app/server/requirements.txt
 RUN pip install --no-cache-dir -r /app/server/requirements.txt
+RUN pip install --no-cache-dir --upgrade opentelemetry-api
 
 COPY server/ /app/server/
 COPY web/ /app/web/
